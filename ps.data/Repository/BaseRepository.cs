@@ -30,7 +30,7 @@ namespace ps.data.Repository
         {
             var entity = this.GetById(id);
 
-            GenericObject.TrySetProperty(entity, "Active", false);
+            GenericObject.TrySetProperty(entity, "IsActive", false);
 
             _context.SaveChanges();
         }

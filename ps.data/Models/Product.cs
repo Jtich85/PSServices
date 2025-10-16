@@ -1,28 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace ps.data.Models
 {
     /// <summary>
-    /// Entity of products
+    /// Entity of Product for save products
     /// </summary>
     public class Product : BaseEntity
     {
-        [Required]
-        [MaxLength(150)]
-        public string Name { get; set; }
+        [Key]
+        public int ProductId { get; set; }
 
-        [MaxLength(250)]
-        public string Description { get; set; }
+        public required string Code { get; set; }
 
-        [Required]
-        [Column(TypeName = "decimal(10,2)")]
-        public decimal Stock { get; set; }        
+        public required int CategoryId { get; set; }
+
+        public required bool IsCompound { get; set; }
+
+        public required string UrlImage { get; set; }
     }
 }
